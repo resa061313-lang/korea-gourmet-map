@@ -736,6 +736,19 @@ h1{font-family:'Hahmlet','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',seri
 .langseg button{min-height:44px;padding:0 10px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--quiet);white-space:nowrap}
 .langseg button.on{background:var(--card);color:var(--accent-strong);box-shadow:0 1px 4px rgba(232,76,61,.18)}
 
+/* NAVER shared list banner */
+.naverbanner{display:flex;align-items:center;gap:9px;margin:0 0 7px;padding:8px 11px;min-height:50px;border-radius:13px;background:linear-gradient(135deg,#E7F9EE 0%,var(--card) 62%);border:1.5px solid rgba(3,199,90,.5);text-decoration:none;color:var(--text);box-shadow:0 2px 8px rgba(3,199,90,.14);transition:transform .12s ease}
+.naverbanner:active{transform:scale(.985)}
+.naverbanner .nvb-ico{flex:none;width:30px;height:30px;border-radius:9px;background:#03C75A;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:900 17px/1 Arial,'Helvetica Neue',sans-serif;letter-spacing:-.02em;box-shadow:0 2px 5px rgba(3,199,90,.35)}
+.naverbanner .nvb-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.naverbanner .nvb-main{font-size:13.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+.naverbanner .nvb-sub{font-size:11.5px;font-weight:600;line-height:1.3;color:var(--quiet)}
+.naverbanner .nvb-arrow{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:rgba(3,199,90,.14);color:#03A34C;font-size:14px;font-weight:900;line-height:1}
+@media (prefers-color-scheme: dark){
+  .naverbanner{background:linear-gradient(135deg,rgba(3,199,90,.2) 0%,var(--card) 62%);border-color:rgba(3,199,90,.55)}
+  .naverbanner .nvb-arrow{background:rgba(3,199,90,.24);color:#5EE88F}
+}
+
 /* sticky controls */
 .sticky{position:sticky;top:0;z-index:60;background:var(--ground);margin:0 -16px;padding:4px 16px 9px}
 .viewrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
@@ -1027,6 +1040,14 @@ h2.shname{font-family:'Hahmlet','Hiragino Mincho ProN','Yu Mincho','Noto Serif J
           <div class="count" id="countLbl">140店</div>
       </div>
     </div>
+    <a class="naverbanner" id="naverListBtn" href="https://naver.me/IFEJRMvk" target="_blank" rel="noopener noreferrer" aria-label="NAVERマップで104店リストを開く">
+      <span class="nvb-ico" aria-hidden="true">N</span>
+      <span class="nvb-txt">
+        <span class="nvb-main" id="naverListMain">NAVERマップで104店リストを開く</span>
+        <span class="nvb-sub" id="naverListSub">ワンタップで保存してルート案内</span>
+      </span>
+      <span class="nvb-arrow" aria-hidden="true">↗</span>
+    </a>
     <div class="topcalc" id="topCalc">
       <button type="button" class="topcalc-toggle" id="topCalcToggle" aria-expanded="false"><span class="tc-head"><span id="topCalcTxt">グルメ計算</span><span class="tc-hint" id="topCalcHint">出発→お店まで何分？</span></span><span class="tc-arrow">▾</span></button>
       <div class="topcalc-body" id="topCalcBody" hidden>
@@ -1145,6 +1166,7 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
       readLbl: '読み方', meanLbl: '意味', koNameLbl: 'ハングル表記', copyHint: '長押しでコピー',
       save: '保存する', saved: '保存済み',
       naver: 'NAVER Map で開く', google: 'Google Maps で開く',
+      naverListMain: 'NAVERマップで104店リストを開く', naverListSub: 'ワンタップで保存してルート案内',
       tip: 'メモ', rating: '件', noRating: '評価なし',
       mapNote: '簡易地図（オフライン）', retry: '再試行',
       hintAll: '都市をタップ →', hintCity: 'ピンをタップ → お店の詳細',
@@ -1199,6 +1221,7 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
       readLbl: '읽는 법', meanLbl: '일본어 뜻', koNameLbl: '일본어 상호', copyHint: '일본어 표기',
       save: '찜하기', saved: '찜됨',
       naver: '네이버 지도로 열기', google: '구글 지도로 열기',
+      naverListMain: 'NAVER 지도 104곳 리스트 열기', naverListSub: '원탭 저장 · 바로 길찾기',
       tip: '메모', rating: '개', noRating: '평가 없음',
       mapNote: '간이 지도(오프라인)', retry: '다시 시도',
       hintAll: '도시를 누르세요 →', hintCity: '핀을 누르면 가게 상세 →',
@@ -1253,6 +1276,7 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
       readLbl: 'Pronunciation', meanLbl: 'Meaning', koNameLbl: 'Korean name (show staff)', copyHint: 'Long-press to copy',
       save: 'Save', saved: 'Saved',
       naver: 'Open in NAVER Map', google: 'Open in Google Maps',
+      naverListMain: 'Open 104-spot NAVER Map List', naverListSub: 'Save once & navigate',
       tip: 'Tip', rating: ' reviews', noRating: 'No rating',
       mapNote: 'Simple map (offline)', retry: 'Retry',
       hintAll: 'Tap a city →', hintCity: 'Tap a pin → place details',
@@ -1324,6 +1348,7 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
     topCalc: $('topCalc'), topCalcToggle: $('topCalcToggle'), topCalcTxt: $('topCalcTxt'), topCalcBody: $('topCalcBody'),
     topFrom: $('topFrom'), topTo: $('topTo'), topOut: $('topOut'),
     footFine: $('footFine'), footHours: $('footHours'), footRate: $('footRate'), promoText: $('promoText'),
+    naverListBtn: $('naverListBtn'), naverListMain: $('naverListMain'), naverListSub: $('naverListSub'),
     backdrop: $('backdrop'), sheet: $('sheet'), sheetBody: $('sheetBody'), sheetClose: $('sheetClose'),
     sheetFav: $('sheetFav'), linkNaver: $('linkNaver'), linkGoogle: $('linkGoogle')
   };
@@ -2545,6 +2570,9 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
     el.langKo.setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
     el.langEn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
     el.gpsBtnTxt.textContent = gpsMsg === I18N[lang].gpsBusy ? gpsMsg : t.gpsBtn;
+    el.naverListMain.textContent = t.naverListMain;
+    el.naverListSub.textContent = t.naverListSub;
+    el.naverListBtn.setAttribute('aria-label', t.naverListMain);
     el.mapNoteText.textContent = t.mapNote;
     el.retryBtn.textContent = t.retry;
     el.mapHint.textContent = state.city === 'all' ? t.hintAll : t.hintCity;
