@@ -810,6 +810,8 @@ h1{font-family:'Hahmlet','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',seri
 /* map */
 .mapsec{margin-top:4px}
 .mapcard{position:relative;z-index:0;isolation:isolate;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--mapbg);height:clamp(330px, 56vh, 560px)}
+/* offline SVG map: width-based box so a wide/tablet panel never squeezes the peninsula into a thin strip */
+@media (min-width:520px){.mapcard.fb{width:100%;height:auto;aspect-ratio:1/1.28;min-height:330px;max-height:640px}}
 #leafletMap{position:absolute;inset:0;background:var(--mapbg)}
 .leaflet-container{font-family:inherit;background:var(--mapbg)}
 #svgWrap{position:absolute;inset:0}
@@ -817,7 +819,7 @@ h1{font-family:'Hahmlet','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',seri
 .mapnote{position:absolute;left:10px;top:10px;z-index:25;display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);border:1px solid var(--line);font-size:11px;color:var(--text);line-height:1.3;box-shadow:0 2px 8px rgba(31,41,55,.08)}
 @media (prefers-color-scheme: dark){.mapnote{background:rgba(17,24,39,.78)}}
 .mapnote button{flex:none;min-height:28px;padding:0 9px;border-radius:999px;background:var(--fill);font-size:11px;font-weight:700;white-space:nowrap}
-.maphint{position:absolute;left:10px;bottom:10px;z-index:20;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--quiet);pointer-events:none;box-shadow:0 2px 8px rgba(31,41,55,.1)}
+.maphint{position:absolute;right:10px;bottom:10px;z-index:20;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--quiet);pointer-events:none;box-shadow:0 2px 8px rgba(31,41,55,.1)}
 @media (prefers-color-scheme: dark){.maphint{background:rgba(17,24,39,.8)}}
 .kpin{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:700 12.5px/1 'Barlow Condensed',sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);letter-spacing:.03em;z-index:2}
 .kcluster{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:3px;padding:4px 8px 4px 7px;border-radius:999px;background:var(--c);color:#fff;font:700 11.5px/1.1 Pretendard,sans-serif;white-space:nowrap;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:2}
@@ -834,6 +836,8 @@ h1{font-family:'Hahmlet','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',seri
 .cmark .cnum{fill:#fff;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.02em}
 .cmark .clbl{fill:var(--text);font:700 12.5px Pretendard,'Hiragino Sans',sans-serif}
 .cmark.off{opacity:.35}
+.lead line{stroke-linecap:round}
+.lead .cdot{stroke:#fff;stroke-width:1.6}
 .spin{cursor:pointer}
 .spin circle{stroke:#fff;stroke-width:2}
 .spin .spinnum{fill:#fff;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.03em}
@@ -1010,7 +1014,7 @@ h2.shname{font-family:'Hahmlet','Hiragino Mincho ProN','Yu Mincho','Noto Serif J
 .tip{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--quiet)}
 @media (min-width:880px){
   .mapcard{height:min(62vh, 620px)}
-  .mapcard.fb{max-width:760px;margin-left:auto;margin-right:auto}
+  .mapcard.fb{max-width:760px;margin-left:auto;margin-right:auto;width:100%;height:auto;aspect-ratio:1/1.28;max-height:640px}
   .top{padding-top:calc(20px + env(safe-area-inset-top))}
 }
 </style>
@@ -1922,7 +1926,7 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
     if (anchorGroup) anchorGroup.clearLayers();
     var size = mapObj.getSize();
     var placed = [];
-    var MAXR = 40;
+    var MAXR = 34;
     var DIRS = [[0, -1], [0.7071, -0.7071], [1, 0], [-0.7071, -0.7071], [-1, 0], [0.7071, 0.7071], [-0.7071, 0.7071], [0, 1]];
     clusterMarkers.forEach(function (cm) {
       var base = mapObj.latLngToContainerPoint(cm.ctr);
@@ -2002,8 +2006,10 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
     [37.95, 126.05], [38.08, 126.45], [38.22, 126.9], [38.30, 127.35], [38.45, 127.85],
     [38.60, 128.25], [38.42, 128.75], [38.05, 129.15], [37.62, 129.35], [37.20, 129.42],
     [36.75, 129.42], [36.30, 129.42], [35.95, 129.47], [35.58, 129.47], [35.30, 129.40],
-    [35.06, 129.22], [34.92, 128.80], [34.85, 128.35], [34.78, 127.95], [34.62, 127.55],
-    [34.45, 127.10], [34.28, 126.62], [34.48, 126.35], [34.85, 126.22], [35.25, 126.18],
+    [35.06, 129.22], [34.94, 128.86], [34.83, 128.62], [34.86, 128.44], [34.80, 128.10],
+    [34.68, 127.94], [34.79, 127.92], [34.72, 127.86], [34.60, 127.84], [34.56, 127.74],
+    [34.60, 127.65], [34.53, 127.52], [34.50, 127.36], [34.44, 127.10], [34.30, 126.86], [34.32, 126.58],
+    [34.46, 126.36], [34.85, 126.22], [35.25, 126.18],
     [35.62, 126.32], [36.00, 126.30], [36.38, 126.48], [36.85, 126.38], [37.20, 126.52],
     [37.50, 126.38], [37.72, 126.36], [37.85, 126.20]
   ];
@@ -2037,12 +2043,19 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
     parts.push('<rect class="seabg" x="0" y="0" width="' + W + '" height="' + H + '"/>');
 
     if (state.city === 'all') {
-      var k = Math.min((W - 44) / 320, (H - 70) / 420);
+      /* True-shape equirectangular fit (1° lng ≈ 0.813 × 1° lat here), so the
+         peninsula outline and every city centroid share one projection at
+         any box shape — phone, fold or tablet. */
+      var LNG0 = 125.9, LNG1 = 129.65, LAT0 = 33.0, LAT1 = 38.62;
+      var COSL = 0.813;
+      var padAll = 16;
+      var spanX = (LNG1 - LNG0) * COSL, spanY = (LAT1 - LAT0);
+      var k = Math.min((W - padAll * 2) / spanX, (H - padAll * 2) / spanY);
       if (k <= 0) k = 1;
-      var ox = (W - 320 * k) / 2;
-      var oy = 26 + ((H - 70) - 420 * k) / 2;
+      var ox = (W - spanX * k) / 2 - LNG0 * COSL * k;
+      var oy = (H - spanY * k) / 2 + LAT1 * k;
       function proj(lat, lng) {
-        return { x: ox + (lng - 125.7) / 4.2 * 320 * k, y: oy + (38.8 - lat) / 6.0 * 420 * k };
+        return { x: ox + lng * COSL * k, y: oy - lat * k };
       }
       var pts = KOREA_POLY.map(function (ll) {
         var q = proj(ll[0], ll[1]);
@@ -2050,38 +2063,58 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
       }).join(' ');
       parts.push('<polygon class="land" filter="url(#landShadow)" points="' + pts + '"/>');
       var jc = proj(33.42, 126.55);
-      parts.push('<ellipse class="land" filter="url(#landShadow)" cx="' + jc.x.toFixed(1) + '" cy="' + jc.y.toFixed(1) + '" rx="' + (25 * k).toFixed(1) + '" ry="' + (10 * k).toFixed(1) + '"/>');
+      parts.push('<ellipse class="land" filter="url(#landShadow)" cx="' + jc.x.toFixed(1) + '" cy="' + jc.y.toFixed(1) + '" rx="' + (0.36 * COSL * k).toFixed(1) + '" ry="' + (0.17 * k).toFixed(1) + '"/>');
       parts.push('<g class="north" transform="translate(' + (W - 28) + ',46)"><path d="M0 12 L0 -10 M-6 -4 L0 -10 L6 -4"/></g>' +
         '<text class="northlbl" x="' + (W - 28) + '" y="64" text-anchor="middle">N</text>');
 
+      /* City bubbles stay pinned to their true centroid. They are only nudged
+         a few pixels when two bubbles would overlap, and a dot + leader line
+         keeps the real spot visible. Never flung away from the city. */
+      var R = 17, numFs = 15, lblFs = 12.5;
+      if (k < 68) { var sc = Math.max(0.62, k / 68); R = 17 * sc; numFs = 15 * sc; lblFs = 12.5 * sc; }
+      var gapNeed = R * 2 + 5;
       var placedC = [];
+      var CDIRS = [[0, -1], [0.7071, -0.7071], [1, 0], [-0.7071, -0.7071], [-1, 0], [0.7071, 0.7071], [-0.7071, 0.7071], [0, 1]];
       CITIES.forEach(function (c) {
         var n = 0;
         list.forEach(function (p) { if (p.city === c.id) n++; });
         var ctr = cityCenter(c.id);
         var base = proj(ctr.lat, ctr.lng);
-        var pos = { x: base.x, y: base.y };
-        var tries = 0;
-        while (tries < 30) {
-          var clash = false;
-          for (var kk = 0; kk < placedC.length; kk++) {
-            var dx = pos.x - placedC[kk].x, dy = pos.y - placedC[kk].y;
-            if (dx * dx + dy * dy < 2500) { clash = true; break; }
+        var minX = R + 4, maxX = Math.max(minX, W - R - 4);
+        var minY = R + 4, maxY = Math.max(minY, H - R - 4);
+        var pos = null;
+        for (var rr = 0; rr <= 24 && !pos; rr += 2) {
+          var nDir = rr === 0 ? 1 : 8;
+          for (var s = 0; s < nDir && !pos; s++) {
+            var cx = Math.max(minX, Math.min(maxX, base.x + CDIRS[s][0] * rr));
+            var cy = Math.max(minY, Math.min(maxY, base.y + CDIRS[s][1] * rr));
+            var clash = false;
+            for (var kk = 0; kk < placedC.length; kk++) {
+              var ddx = cx - placedC[kk].x, ddy = cy - placedC[kk].y;
+              if (ddx * ddx + ddy * ddy < gapNeed * gapNeed) { clash = true; break; }
+            }
+            if (!clash) pos = { x: cx, y: cy };
           }
-          if (!clash) break;
-          tries++;
-          var ang = tries * 2.399963;
-          var rad = 14 + tries * 3;
-          pos = { x: base.x + Math.cos(ang) * rad, y: base.y + Math.sin(ang) * rad };
         }
+        if (!pos) pos = { x: Math.max(minX, Math.min(maxX, base.x)), y: Math.max(minY, Math.min(maxY, base.y)) };
         placedC.push(pos);
+        var moved = Math.abs(pos.x - base.x) > 1.5 || Math.abs(pos.y - base.y) > 1.5;
+        if (moved) {
+          parts.push('<g class="lead" pointer-events="none">' +
+            '<line x1="' + base.x.toFixed(1) + '" y1="' + base.y.toFixed(1) + '" x2="' + pos.x.toFixed(1) + '" y2="' + pos.y.toFixed(1) + '" stroke="#fff" stroke-width="4"/>' +
+            '<line x1="' + base.x.toFixed(1) + '" y1="' + base.y.toFixed(1) + '" x2="' + pos.x.toFixed(1) + '" y2="' + pos.y.toFixed(1) + '" stroke="' + c.color + '" stroke-width="1.8"/>' +
+            '<circle class="cdot" cx="' + base.x.toFixed(1) + '" cy="' + base.y.toFixed(1) + '" r="' + (R * 0.4).toFixed(1) + '" fill="' + c.color + '"/>' +
+          '</g>');
+        }
+        var lblStyle = lblFs !== 12.5 ? ' style="font-size:' + lblFs.toFixed(1) + 'px"' : '';
         var lbl = c.id === 'jeju'
-          ? '<text class="clbl" text-anchor="start" x="26" y="5">' + esc(cityName(c)) + '</text>'
-          : '<text class="clbl" text-anchor="middle" y="33">' + esc(cityName(c)) + '</text>';
+          ? '<text class="clbl" text-anchor="start" x="' + (R + 8).toFixed(1) + '" y="5"' + lblStyle + '>' + esc(cityName(c)) + '</text>'
+          : '<text class="clbl" text-anchor="middle" y="' + (R + 16).toFixed(1) + '"' + lblStyle + '>' + esc(cityName(c)) + '</text>';
+        var numStyle = numFs !== 15 ? ' style="font-size:' + numFs.toFixed(1) + 'px"' : '';
         parts.push('<g class="cmark' + (n === 0 ? ' off' : '') + '" data-city="' + c.id + '" tabindex="0" role="button" aria-label="' +
           esc(cityName(c) + ' ' + t.count(n)) + '" transform="translate(' + pos.x.toFixed(1) + ',' + pos.y.toFixed(1) + ')">' +
-          '<circle r="17" fill="' + c.color + '"/>' +
-          '<text class="cnum" text-anchor="middle" y="5">' + n + '</text>' +
+          '<circle r="' + R.toFixed(1) + '" fill="' + c.color + '"/>' +
+          '<text class="cnum" text-anchor="middle" y="' + (numFs * 0.34).toFixed(1) + '"' + numStyle + '>' + n + '</text>' +
           lbl +
         '</g>');
       });
@@ -2120,7 +2153,7 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
         var base = projC(p);
         var pos = { x: base.x, y: base.y };
         var tries = 0;
-        while (tries < 40) {
+        while (tries < 26) {
           var clash = false;
           if (pos.y < 64 && pos.x < 224) clash = true;
           for (var kk = 0; kk < placedP.length; kk++) {
@@ -2130,12 +2163,20 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
           if (!clash) break;
           tries++;
           var ang = tries * 2.399963;
-          var rad = 8 + tries * 1.6;
+          var rad = 8 + tries * 1.35;
           pos = { x: base.x + Math.cos(ang) * rad, y: base.y + Math.sin(ang) * rad };
         }
         pos.x = Math.max(18, Math.min(W - 18, pos.x));
         pos.y = Math.max(20, Math.min(H - 56, pos.y));
         placedP.push(pos);
+        var mvx = pos.x - base.x, mvy = pos.y - base.y;
+        if (Math.sqrt(mvx * mvx + mvy * mvy) > 12) {
+          parts.push('<g class="lead" pointer-events="none">' +
+            '<line x1="' + base.x.toFixed(1) + '" y1="' + base.y.toFixed(1) + '" x2="' + pos.x.toFixed(1) + '" y2="' + pos.y.toFixed(1) + '" stroke="#fff" stroke-width="3.6"/>' +
+            '<line x1="' + base.x.toFixed(1) + '" y1="' + base.y.toFixed(1) + '" x2="' + pos.x.toFixed(1) + '" y2="' + pos.y.toFixed(1) + '" stroke="' + c.color + '" stroke-width="1.6"/>' +
+            '<circle class="cdot" cx="' + base.x.toFixed(1) + '" cy="' + base.y.toFixed(1) + '" r="4" fill="' + c.color + '"/>' +
+          '</g>');
+        }
         parts.push('<g class="spin" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(pName(p)) + '" transform="translate(' +
           pos.x.toFixed(1) + ',' + pos.y.toFixed(1) + ')">' +
           '<circle r="14" fill="' + c.color + '"/>' +
@@ -2719,6 +2760,17 @@ window.__KG_DATA__ = {"cities":[{"id":"seoul","ja":"ソウル","ko":"서울","en
     window.addEventListener('resize', function () {
       if (view === 'map' && tileMode === 'fallback') renderSvg(filtered());
     });
+    if (typeof ResizeObserver !== 'undefined' && el.mapcard) {
+      var roT = null, roLast = '';
+      new ResizeObserver(function () {
+        if (view !== 'map' || tileMode !== 'fallback') return;
+        var key = el.svgWrap.clientWidth + 'x' + el.svgWrap.clientHeight;
+        if (key === roLast) return;
+        roLast = key;
+        clearTimeout(roT);
+        roT = setTimeout(function () { if (view === 'map' && tileMode === 'fallback') renderSvg(filtered()); }, 60);
+      }).observe(el.mapcard);
+    }
 
     el.mapSec.hidden = (view !== 'map');
     el.grid.hidden = (view === 'plan');
