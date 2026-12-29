@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<title>プライバシーポリシー · ふらっと韓国グルメマップ</title>
+<style>
+:root{
+  --bg:#FFF9F6; --card:#FFFFFF; --text:#1D1B22; --text-2:#4E4A57; --text-3:#8B8695;
+  --line:#ECE6E2; --soft:#F8F2EE; --accent:#EE5A6F; --accent-soft:#FFECEF; --sky:#0EA5E9; --sky-soft:#E3F3FC;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1014; --card:#17191F; --text:#F4F5F8; --text-2:#B7BCC7; --text-3:#808692;
+    --line:#272B34; --soft:#1E2129; --accent:#FF7B8E; --accent-soft:rgba(255,123,142,.14); --sky:#38BDF8; --sky-soft:rgba(56,189,248,.14);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK JP',system-ui,sans-serif;font-size:16px;line-height:1.75;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:28px 18px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--text-2)}
+.brand i{width:9px;height:9px;border-radius:999px;background:var(--accent);display:inline-block}
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--sky-soft);color:var(--sky);font-size:12px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px 26px;box-shadow:0 1px 2px rgba(17,19,24,.04)}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--text-3);font-weight:600}
+.meta b{color:var(--text-2);font-weight:700}
+.summary{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--text-2);line-height:1.65}
+.summary b{color:var(--text)}
+.langbar{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.langbar button{appearance:none;border:1px solid var(--line);background:var(--soft);color:var(--text-2);font:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+.langbar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+nav{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px dashed var(--line);font-size:13.5px;line-height:1.95}
+nav strong{display:block;font-size:12.5px;color:var(--text-3);letter-spacing:.02em;margin-bottom:2px}
+nav a{color:var(--text-2);text-decoration:none;margin-right:12px;white-space:nowrap}
+nav a:hover{color:var(--accent);text-decoration:underline}
+.lang{display:none}
+.lang.on{display:block}
+section{margin-top:26px;scroll-margin-top:16px}
+h2{margin:0 0 8px;font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;gap:9px;align-items:baseline}
+h2 span{font-size:12.5px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+p{margin:8px 0 0;color:var(--text-2);font-size:14.5px}
+ul{margin:8px 0 0;padding-left:19px;color:var(--text-2);font-size:14.5px}
+li{margin:4px 0}
+li b{color:var(--text)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:block}
+table thead,tbody{display:table;width:100%;table-layout:fixed}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;word-break:keep-all}
+th{background:var(--soft);color:var(--text-2);font-weight:700;font-size:12.5px}
+td{color:var(--text-2)}
+tr:last-child td{border-bottom:0}
+.note{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--text-2);font-size:13.5px;line-height:1.65}
+.note b{color:var(--text)}
+.contact{margin-top:30px;padding:18px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.contact .k{font-size:12.5px;font-weight:700;color:var(--text-3);letter-spacing:.02em}
+.contact a{display:inline-block;margin-top:4px;font-size:18px;font-weight:800;color:var(--accent);text-decoration:none}
+.contact .d{margin-top:4px;font-size:13px;color:var(--text-3)}
+footer{margin-top:26px;font-size:12.5px;color:var(--text-3);line-height:1.7}
+a.ext{color:var(--text-2);text-decoration:underline;text-underline-offset:2px}
+@media (max-width:560px){
+  .wrap{padding:18px 12px 40px}
+  .card{padding:22px 16px 20px;border-radius:18px}
+  h1{font-size:23px}
+  th,td{padding:8px 7px;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><i></i>ふらっと韓国グルメマップ</div>
+    <span class="pill">プライバシーポリシー / 개인정보처리방침 / Privacy Policy</span>
+  </div>
+
+  <div class="card">
+    <h1>ふらっと韓国グルメマップ プライバシーポリシー</h1>
+    <div class="meta">
+      <span><b>施行日</b> 2026年12月29日</span>
+      <span><b>版</b> 1.0</span>
+      <span><b>開発</b> Yullin / 신데레사</span>
+      <span><b>お問い合わせ</b> resa061313@gmail.com</span>
+    </div>
+
+    <div class="langbar" role="tablist" aria-label="Language">
+      <button type="button" id="tab-ja" class="on" role="tab" aria-selected="true">日本語</button>
+      <button type="button" id="tab-ko" role="tab" aria-selected="false">한국어</button>
+      <button type="button" id="tab-en" role="tab" aria-selected="false">English</button>
+    </div>
+
+    <!-- ───────────────────────── 日本語 ───────────────────────── -->
+    <div class="lang on" id="lang-ja" lang="ja">
+      <div class="summary">
+        <b>ひとことで</b> — このアプリは会員登録もログインもなく、氏名・電話番号・メールアドレスなどの個人情報を直接収集しません。位置情報は「現在地」ボタンを押したときだけ、端末内でお店までの距離を計算するために使い、サーバーへ送信しません。お気に入りや絞り込みは端末の中だけに保存されます。
+      </div>
+
+      <nav aria-label="目次">
+        <strong>目次</strong>
+        <a href="#ja-1">1. はじめに</a><a href="#ja-2">2. 取り扱う情報</a><a href="#ja-3">3. 権限</a><a href="#ja-4">4. 外部サービス・広告</a><a href="#ja-5">5. 保存と削除</a><a href="#ja-6">6. 児童の情報</a><a href="#ja-7">7. 利用者の権利</a><a href="#ja-8">8. 変更</a><a href="#ja-9">9. お問い合わせ</a>
+      </nav>
+
+      <section id="ja-1">
+        <h2><span>01</span>はじめに</h2>
+        <p>「ふらっと韓国グルメマップ」（以下「本アプリ」）は、韓国7都市（ソウル・釜山・済州・慶州・全州・大邱・麗水）の地元グルメ155店を、日本語・韓国語・英語で探せる無料の地図アプリです。本アプリの開発者（Yullin / 신데레사。以下「開発者」）は、利用者の情報を大切に扱い、このプライバシーポリシーで本アプリが扱う情報を説明します。</p>
+      </section>
+
+      <section id="ja-2">
+        <h2><span>02</span>取り扱う情報</h2>
+        <p><b>1) 開発者が直接収集しない情報</b></p>
+        <ul>
+          <li>本アプリには<b>会員登録・ログインがありません</b>。氏名、電話番号、メールアドレス、住所、連絡先などを入力する欄はなく、開発者はこれらを収集・保存しません。</li>
+          <li>本アプリを利用するためにアカウントは必要ありません。</li>
+        </ul>
+        <p><b>2) 位置情報（端末内だけで利用）</b></p>
+        <ul>
+          <li>地図画面の<b>「現在地」ボタンを押したときだけ</b>、端末の位置情報を取得します。</li>
+          <li>取得した位置は、<b>端末内で現在地からお店までの距離・徒歩／タクシー／地下鉄の目安時間を計算するためだけ</b>に使います。</li>
+          <li>位置情報を<b>開発者のサーバーへ送信・保存することはありません</b>（本アプリには開発者のサーバー自体がありません）。</li>
+          <li>位置情報の許可はいつでも端末の設定から取り消せます。拒否しても地図・一覧・検索・お気に入りはそのまま使えます。</li>
+        </ul>
+        <p><b>3) 端末内に保存される情報</b></p>
+        <ul>
+          <li>「♡ 保存する」で保存したお店（お気に入り）、絞り込み条件、表示言語、表示モード（地図／リスト／プラン）は、<b>端末のアプリ内保存領域（WebView の localStorage）にのみ</b>保存されます。外部へ送信しません。</li>
+        </ul>
+      </section>
+
+      <section id="ja-3">
+        <h2><span>03</span>権限</h2>
+        <table>
+          <thead><tr><th style="width:36%">権限</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><b>位置情報（おおよその位置・正確な位置）</b></td><td>「現在地」ボタンを押したときの距離・移動時間の計算のみ。任意で、拒否しても利用できます。</td></tr>
+            <tr><td><b>インターネット・ネットワーク状態</b></td><td>オンライン地図（OpenStreetMap）の表示、NAVERマップ／Googleマップへの移動、広告の取得のため。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="ja-4">
+        <h2><span>04</span>外部サービス・広告</h2>
+        <p>本アプリは、次の外部サービスを利用します。それぞれのサービスには、その提供者のプライバシーポリシーが適用されます。</p>
+        <table>
+          <thead><tr><th style="width:36%">提供者</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><b>OpenStreetMap</b></td><td>地図の表示にタイル画像を読み込みます。その際、IPアドレスやタイル座標など通信に必要な情報が OpenStreetMap Foundation に送信されます。</td></tr>
+            <tr><td><b>NAVER Map / Google Maps</b></td><td>お店の詳細画面のボタンから、外部の地図アプリ・ウェブページを開きます。移動先での情報の取り扱いは各サービスの方針に従います。</td></tr>
+            <tr><td><b>Google AdMob（Google LLC）</b></td><td>本アプリは無料で提供するため、将来 Google AdMob による広告を表示する場合があります。広告表示の際、Google が端末の広告ID（Android 広告ID）、IPアドレス、端末情報、広告の表示・クリック情報などを処理することがあります。</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>Google のプライバシーポリシー: <a class="ext" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></li>
+          <li>Google の広告に関する情報: <a class="ext" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a></li>
+          <li>OpenStreetMap Foundation のプライバシーポリシー: <a class="ext" href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">osmfoundation.org/wiki/Privacy_Policy</a></li>
+        </ul>
+        <div class="note"><b>広告をパーソナライズしたくない場合</b> — Android の「設定 &gt; Google &gt; 広告」から「パーソナライズ広告」をオフにする、または広告IDをリセット・削除できます。<br><b>広告について</b> — 本アプリは広告主から報酬を得る場合がありますが、店舗の掲載順位や評価は広告の有無と関係ありません。</div>
+      </section>
+
+      <section id="ja-5">
+        <h2><span>05</span>保存と削除</h2>
+        <ul>
+          <li>お気に入り・絞り込み・言語設定などの端末内データは、<b>アプリを削除</b>するか、端末の「設定 &gt; アプリ &gt; ふらっと韓国グルメマップ &gt; ストレージ &gt; データを消去」を実行すると即座に削除されます。</li>
+          <li>開発者はこれらのデータを別のサーバーに保管していないため、削除を待つデータはありません。</li>
+          <li>位置情報は保存しません（距離の計算に使うだけで、使い終わると保持しません）。</li>
+        </ul>
+      </section>
+
+      <section id="ja-6">
+        <h2><span>06</span>児童の情報</h2>
+        <p>本アプリは13歳未満の児童を対象としておらず、児童から故意に個人情報を収集しません。保護者の方が、児童に関する情報が取り扱われているとお考えの場合は、お問い合わせ先までご連絡ください。</p>
+      </section>
+
+      <section id="ja-7">
+        <h2><span>07</span>利用者の権利</h2>
+        <p>利用者は、端末内のデータをいつでも削除でき、位置情報の許可を取り消せます。個人情報の取り扱いに関するお問い合わせ・削除のご依頼は、お問い合わせ先へご連絡いただければ速やかに対応します。</p>
+      </section>
+
+      <section id="ja-8">
+        <h2><span>08</span>本ポリシーの変更</h2>
+        <p>法令やサービス内容の変更にともない、本ポリシーを改定することがあります。重要な変更は、施行の少なくとも7日前にアプリ内のお知らせまたはストアの掲載情報でお知らせします。改定後のポリシーは、このページに掲載した日から適用されます。</p>
+      </section>
+
+      <section id="ja-9">
+        <h2><span>09</span>お問い合わせ</h2>
+        <p>本アプリの情報の取り扱いに関するお問い合わせは、下記までご連絡ください。</p>
+        <div class="contact">
+          <div class="k">お問い合わせ</div>
+          <a href="mailto:resa061313@gmail.com">resa061313@gmail.com</a>
+          <div class="d">アプリ: ふらっと韓国グルメマップ · 開発: Yullin / 신데레사</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ───────────────────────── 한국어 ───────────────────────── -->
+    <div class="lang" id="lang-ko" lang="ko">
+      <div class="summary">
+        <b>한 줄 요약</b> — 후랏토 한국 맛집 지도는 회원가입·로그인이 없고 이름·전화번호·이메일 같은 개인정보를 직접 수집하지 않습니다. 위치 정보는 '내 위치' 버튼을 눌렀을 때만 기기 안에서 거리 계산에 쓰이며 서버로 보내지 않습니다. 찜·필터는 기기에만 저장됩니다.
+      </div>
+
+      <nav aria-label="목차">
+        <strong>목차</strong>
+        <a href="#ko-1">1. 총칙</a><a href="#ko-2">2. 처리하는 정보</a><a href="#ko-3">3. 권한</a><a href="#ko-4">4. 외부 서비스·광고</a><a href="#ko-5">5. 보관 및 삭제</a><a href="#ko-6">6. 아동의 정보</a><a href="#ko-7">7. 이용자의 권리</a><a href="#ko-8">8. 변경</a><a href="#ko-9">9. 문의처</a>
+      </nav>
+
+      <section id="ko-1">
+        <h2><span>01</span>총칙</h2>
+        <p>「후랏토 한국 맛집 지도」(이하 "앱")는 한국 7개 도시(서울·부산·제주·경주·전주·대구·여수)의 로컬 맛집 155곳을 일본어·한국어·영어로 찾아볼 수 있는 무료 지도 앱입니다. 앱 개발자(Yullin / 신데레사, 이하 "개발자")는 이용자의 정보를 소중히 다루며, 이 방침으로 앱이 어떤 정보를 어떻게 처리하는지 알려 드립니다.</p>
+      </section>
+
+      <section id="ko-2">
+        <h2><span>02</span>처리하는 정보</h2>
+        <p><b>1) 개발자가 직접 수집하지 않는 정보</b></p>
+        <ul>
+          <li>앱에는 <b>회원가입·로그인이 없습니다</b>. 이름, 전화번호, 이메일 주소, 주소, 연락처 등을 입력받는 칸이 없으며 개발자는 이를 수집·보관하지 않습니다.</li>
+          <li>앱을 쓰는 데 계정이 필요하지 않습니다.</li>
+        </ul>
+        <p><b>2) 위치 정보 (기기 안에서만 이용)</b></p>
+        <ul>
+          <li>지도 화면의 <b>'내 위치' 버튼을 눌렀을 때만</b> 기기의 위치 정보를 가져옵니다.</li>
+          <li>가져온 위치는 <b>기기 안에서 현재 위치에서 가게까지의 거리와 도보·택시·지하철 예상 시간을 계산하는 데만</b> 사용합니다.</li>
+          <li>위치 정보를 <b>개발자 서버로 전송하거나 저장하지 않습니다</b>(앱에 개발자 서버 자체가 없습니다).</li>
+          <li>위치 권한은 기기 설정에서 언제든 끌 수 있으며, 거부해도 지도·목록·검색·찜 기능은 그대로 동작합니다.</li>
+        </ul>
+        <p><b>3) 기기에 저장되는 정보</b></p>
+        <ul>
+          <li>'♡ 찜하기'로 저장한 가게, 필터 조건, 표시 언어, 보기 모드(지도/목록/일정표)는 <b>기기의 앱 저장 공간(WebView localStorage)에만</b> 저장되며 외부로 전송되지 않습니다.</li>
+        </ul>
+      </section>
+
+      <section id="ko-3">
+        <h2><span>03</span>권한</h2>
+        <table>
+          <thead><tr><th style="width:36%">권한</th><th>용도</th></tr></thead>
+          <tbody>
+            <tr><td><b>위치 (대략적 위치·정확한 위치)</b></td><td>'내 위치' 버튼을 눌렀을 때 거리·이동 시간 계산에만 사용. 선택 사항이며 거부해도 이용 가능.</td></tr>
+            <tr><td><b>인터넷·네트워크 상태</b></td><td>온라인 지도(OpenStreetMap) 표시, NAVER 지도·구글 지도로 이동, 광고 불러오기.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="ko-4">
+        <h2><span>04</span>외부 서비스·광고</h2>
+        <p>앱은 다음 외부 서비스를 이용합니다. 각 서비스에는 해당 제공자의 개인정보처리방침이 적용됩니다.</p>
+        <table>
+          <thead><tr><th style="width:36%">제공자</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td><b>OpenStreetMap</b></td><td>지도 표시를 위해 타일 이미지를 불러옵니다. 이때 IP 주소, 타일 좌표 등 통신에 필요한 정보가 OpenStreetMap Foundation에 전송됩니다.</td></tr>
+            <tr><td><b>NAVER 지도 / Google 지도</b></td><td>가게 상세 화면의 버튼으로 외부 지도 앱·웹페이지를 엽니다. 이동한 곳에서의 정보 처리는 각 서비스의 방침을 따릅니다.</td></tr>
+            <tr><td><b>Google AdMob (Google LLC)</b></td><td>앱을 무료로 제공하기 위해 향후 Google AdMob 광고를 표시할 수 있습니다. 광고 표시 과정에서 Google이 기기 광고 ID(Android 광고 ID), IP 주소, 기기 정보, 광고 노출·클릭 정보 등을 처리할 수 있습니다.</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>Google 개인정보처리방침: <a class="ext" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></li>
+          <li>Google 광고 기술 안내: <a class="ext" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a></li>
+          <li>OpenStreetMap Foundation 개인정보처리방침: <a class="ext" href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">osmfoundation.org/wiki/Privacy_Policy</a></li>
+        </ul>
+        <div class="note"><b>맞춤 광고를 끄는 방법</b> — Android '설정 &gt; Google &gt; 광고'에서 '맞춤 광고'를 끄거나 광고 ID를 재설정·삭제할 수 있습니다.<br><b>광고 안내</b> — 앱은 광고주로부터 대가를 받을 수 있지만, 가게의 노출 순서와 평가는 광고 유무와 관계없습니다.</div>
+      </section>
+
+      <section id="ko-5">
+        <h2><span>05</span>보관 및 삭제</h2>
+        <ul>
+          <li>찜·필터·언어 설정 같은 기기 내 데이터는 <b>앱을 삭제</b>하거나 기기의 '설정 &gt; 앱 &gt; 후랏토 한국 맛집 지도 &gt; 저장공간 &gt; 데이터 삭제'를 실행하면 즉시 함께 삭제됩니다.</li>
+          <li>개발자는 이 데이터를 별도 서버에 보관하지 않으므로 삭제를 기다릴 자료가 없습니다.</li>
+          <li>위치 정보는 저장하지 않습니다(거리 계산에만 쓰고 보관하지 않음).</li>
+        </ul>
+      </section>
+
+      <section id="ko-6">
+        <h2><span>06</span>아동의 정보</h2>
+        <p>앱은 만 13세 미만 아동을 대상으로 하지 않으며, 아동으로부터 고의로 개인정보를 수집하지 않습니다. 보호자가 아동 관련 정보가 처리되고 있다고 판단되면 아래 문의처로 알려 주세요.</p>
+      </section>
+
+      <section id="ko-7">
+        <h2><span>07</span>이용자의 권리</h2>
+        <p>이용자는 기기 안의 데이터를 언제든 삭제할 수 있고 위치 권한을 취소할 수 있습니다. 개인정보 처리에 관한 문의·삭제 요청은 아래 문의처로 보내 주시면 지체 없이 처리하겠습니다.</p>
+      </section>
+
+      <section id="ko-8">
+        <h2><span>08</span>방침 변경</h2>
+        <p>법령이나 서비스 내용이 바뀌면 이 방침을 수정할 수 있습니다. 중요한 변경은 시행 최소 7일 전 앱 공지 또는 스토어 등록정보로 안내하며, 변경된 방침은 이 페이지에 게시한 날부터 적용됩니다.</p>
+      </section>
+
+      <section id="ko-9">
+        <h2><span>09</span>문의처</h2>
+        <p>앱의 정보 처리에 관한 문의는 아래로 연락해 주세요.</p>
+        <div class="contact">
+          <div class="k">개인정보 문의</div>
+          <a href="mailto:resa061313@gmail.com">resa061313@gmail.com</a>
+          <div class="d">앱: 후랏토 한국 맛집 지도 · 개발: Yullin / 신데레사</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ───────────────────────── English ───────────────────────── -->
+    <div class="lang" id="lang-en" lang="en">
+      <div class="summary">
+        <b>In one line</b> — Furatto Korea Food Map has no sign-up or login and does not directly collect personal information such as your name, phone number or email. Location is used only on your device to calculate distances when you tap the "Near me" button, and is never sent to a server. Favorites and filters are stored only on your device.
+      </div>
+
+      <nav aria-label="Contents">
+        <strong>Contents</strong>
+        <a href="#en-1">1. About this app</a><a href="#en-2">2. Information we handle</a><a href="#en-3">3. Permissions</a><a href="#en-4">4. Third-party services &amp; ads</a><a href="#en-5">5. Retention and deletion</a><a href="#en-6">6. Children's privacy</a><a href="#en-7">7. Your rights</a><a href="#en-8">8. Changes</a><a href="#en-9">9. Contact</a>
+      </nav>
+
+      <section id="en-1">
+        <h2><span>01</span>About this app</h2>
+        <p>Furatto Korea Food Map ("the App") is a free map app that lets you browse 155 local restaurants across seven Korean cities (Seoul, Busan, Jeju, Gyeongju, Jeonju, Daegu and Yeosu) in Japanese, Korean and English. The developer (Yullin / 신데레사, "we") explains here what information the App handles.</p>
+      </section>
+
+      <section id="en-2">
+        <h2><span>02</span>Information we handle</h2>
+        <p><b>1) Information we do not collect directly</b></p>
+        <ul>
+          <li>The App has <b>no account or login</b>. There are no fields for your name, phone number, email address, postal address or contacts, and we do not collect or store them.</li>
+          <li>No account is needed to use the App.</li>
+        </ul>
+        <p><b>2) Location (used on-device only)</b></p>
+        <ul>
+          <li>We access device location <b>only when you tap the "Near me" (現在地 / 내 위치) button</b> on the map screen.</li>
+          <li>The location is used <b>only on your device</b> to calculate the distance from you to each restaurant and estimated walking, taxi and subway times.</li>
+          <li>Location is <b>never sent to or stored on our servers</b> — the App has no developer server at all.</li>
+          <li>You can revoke the location permission at any time in your device settings. If you decline, the map, list, search and favorites still work.</li>
+        </ul>
+        <p><b>3) Information stored on your device</b></p>
+        <ul>
+          <li>Saved restaurants ("♡"), filter conditions, display language and view mode (map/list/plan) are stored <b>only in the App's local storage on your device (WebView localStorage)</b> and are not transmitted anywhere.</li>
+        </ul>
+      </section>
+
+      <section id="en-3">
+        <h2><span>03</span>Permissions</h2>
+        <table>
+          <thead><tr><th style="width:36%">Permission</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><b>Location (approximate and precise)</b></td><td>Only for distance and travel-time calculations when you tap "Near me". Optional — the App works without it.</td></tr>
+            <tr><td><b>Internet and network state</b></td><td>To show the online map (OpenStreetMap) tiles, open NAVER Map / Google Maps links, and load ads.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="en-4">
+        <h2><span>04</span>Third-party services and ads</h2>
+        <p>The App uses the following third-party services. Each service is governed by its provider's privacy policy.</p>
+        <table>
+          <thead><tr><th style="width:36%">Provider</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td><b>OpenStreetMap</b></td><td>Map tile images are loaded to display the map. Information needed for the request, such as your IP address and tile coordinates, is sent to the OpenStreetMap Foundation.</td></tr>
+            <tr><td><b>NAVER Map / Google Maps</b></td><td>Buttons on a restaurant's detail page open the external map app or website. Information handling there follows that service's policy.</td></tr>
+            <tr><td><b>Google AdMob (Google LLC)</b></td><td>The App may show ads through Google AdMob in the future to keep the App free. When ads are shown, Google may process your advertising ID (Android Advertising ID), IP address, device information and ad impression/click data.</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>Google Privacy Policy: <a class="ext" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></li>
+          <li>How Google uses information from ads: <a class="ext" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a></li>
+          <li>OpenStreetMap Foundation Privacy Policy: <a class="ext" href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">osmfoundation.org/wiki/Privacy_Policy</a></li>
+        </ul>
+        <div class="note"><b>Opting out of personalized ads</b> — On Android, go to Settings &gt; Google &gt; Ads to turn off personalized ads or reset/delete your advertising ID.<br><b>About ads</b> — The App may receive compensation from advertisers, but a restaurant's ranking and ratings are never affected by advertising.</div>
+      </section>
+
+      <section id="en-5">
+        <h2><span>05</span>Retention and deletion</h2>
+        <ul>
+          <li>On-device data such as favorites, filters and language settings is deleted immediately when you <b>uninstall the App</b> or run Settings &gt; Apps &gt; Furatto Korea Food Map &gt; Storage &gt; Clear data.</li>
+          <li>We keep no copy on any server, so there is nothing left to delete on our side.</li>
+          <li>Location is not stored (it is used only for the calculation and not retained).</li>
+        </ul>
+      </section>
+
+      <section id="en-6">
+        <h2><span>06</span>Children's privacy</h2>
+        <p>The App is not directed to children under 13, and we do not knowingly collect personal information from children. If a parent or guardian believes information about a child is being handled, please contact us below.</p>
+      </section>
+
+      <section id="en-7">
+        <h2><span>07</span>Your rights</h2>
+        <p>You can delete the data on your device at any time and revoke the location permission. For any request or question about how information is handled, contact us below and we will respond promptly.</p>
+      </section>
+
+      <section id="en-8">
+        <h2><span>08</span>Changes to this policy</h2>
+        <p>We may update this policy when laws or the service change. Material changes will be announced at least 7 days before they take effect through an in-app notice or the store listing. The updated policy applies from the day it is posted on this page.</p>
+      </section>
+
+      <section id="en-9">
+        <h2><span>09</span>Contact</h2>
+        <p>For questions about how the App handles information, please contact us.</p>
+        <div class="contact">
+          <div class="k">Privacy contact</div>
+          <a href="mailto:resa061313@gmail.com">resa061313@gmail.com</a>
+          <div class="d">App: Furatto Korea Food Map · Developer: Yullin / 신데레사</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    ふらっと韓国グルメマップ · Furatto Korea Food Map · 후랏토 한국 맛집 지도<br>
+    Privacy Policy v1.0 · Effective 2026-12-29 · Developer: Yullin / 신데레사 · resa061313@gmail.com
+  </footer>
+</div>
+<script>
+(function(){
+  var tabs = [['ja','tab-ja'],['ko','tab-ko'],['en','tab-en']];
+  function show(l){
+    tabs.forEach(function(t){
+      var on = t[0] === l;
+      document.getElementById('lang-' + t[0]).className = 'lang' + (on ? ' on' : '');
+      var b = document.getElementById(t[1]);
+      b.className = on ? 'on' : '';
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.documentElement.lang = l;
+  }
+  tabs.forEach(function(t){
+    document.getElementById(t[1]).addEventListener('click', function(){ show(t[0]); });
+  });
+  // 언어별 앵커(#ja-2 등)로 들어오면 해당 언어를 연다
+  var h = (location.hash || '').replace('#','').split('-')[0];
+  if (h === 'ko' || h === 'en' || h === 'ja') show(h);
+})();
+</script>
+</body>
+</html>
